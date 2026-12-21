@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "WW"
+  ],
+  "key": {
+    "W": {
+      "item": "fountain:rainbow_wool"
+    }
+  },
+  "result": {
+    "id": "fountain:rainbow_carpet",
+    "count": 3
+  }
+}

@@ -5,11 +5,17 @@ import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.FlowerBlock;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.DefaultAttributeRegistry;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.fluid.FlowableFluid;
+import net.minecraft.item.BedItem;
 import net.minecraft.item.BlockItem;
+import net.minecraft.item.BucketItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
@@ -27,6 +33,9 @@ import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import micheal65536.fountain.fabric.content.blocks.MudFluid;
+import micheal65536.fountain.fabric.content.blocks.MudFluidBlock;
+import micheal65536.fountain.fabric.content.blocks.RainbowBedBlock;
 import micheal65536.fountain.fabric.content.blocks.RainbowCarpetBlock;
 import micheal65536.fountain.fabric.content.blocks.RainbowWoolBlock;
 import micheal65536.fountain.fabric.content.entities.ChickenVariantEntity;
@@ -63,6 +72,40 @@ public class Main implements ModInitializer {
 		Registry.register(Registries.BLOCK, new Identifier("fountain", "rainbow_carpet"), rainbowCarpetBlock);
 		Registry.register(Registries.ITEM, new Identifier("fountain", "rainbow_carpet"), rainbowCarpetBlockItem);
 		this.earthTabBlocksAndItems.add(rainbowCarpetBlockItem);
+
+		Block rainbowBedBlock = new RainbowBedBlock(AbstractBlock.Settings.copy(Blocks.RED_BED));
+		Item rainbowBedItem = new BedItem(rainbowBedBlock, new Item.Settings().maxCount(1));
+		Registry.register(Registries.BLOCK, new Identifier("fountain", "rainbow_bed"), rainbowBedBlock);
+		Registry.register(Registries.ITEM, new Identifier("fountain", "rainbow_bed"), rainbowBedItem);
+		this.earthTabBlocksAndItems.add(rainbowBedItem);
+
+		Block buttercupBlock = new FlowerBlock(StatusEffects.SATURATION, 0.35F, AbstractBlock.Settings.copy(Blocks.DANDELION));
+		BlockItem buttercupItem = new BlockItem(buttercupBlock, new Item.Settings());
+		Registry.register(Registries.BLOCK, new Identifier("fountain", "buttercup"), buttercupBlock);
+		Registry.register(Registries.ITEM, new Identifier("fountain", "buttercup"), buttercupItem);
+		this.earthTabBlocksAndItems.add(buttercupItem);
+
+		Block pinkDaisyBlock = new FlowerBlock(StatusEffects.REGENERATION, 8.0F, AbstractBlock.Settings.copy(Blocks.OXEYE_DAISY));
+		BlockItem pinkDaisyItem = new BlockItem(pinkDaisyBlock, new Item.Settings());
+		Registry.register(Registries.BLOCK, new Identifier("fountain", "pink_daisy"), pinkDaisyBlock);
+		Registry.register(Registries.ITEM, new Identifier("fountain", "pink_daisy"), pinkDaisyItem);
+		this.earthTabBlocksAndItems.add(pinkDaisyItem);
+
+		FlowableFluid stillMudFluid = Registry.register(Registries.FLUID, new Identifier("fountain", "mud"), new MudFluid.Still());
+		Registry.register(Registries.FLUID, new Identifier("fountain", "flowing_mud"), new MudFluid.Flowing());
+		Block mudFluidBlock = new MudFluidBlock(stillMudFluid, AbstractBlock.Settings.copy(Blocks.WATER).mapColor(DyeColor.BROWN));
+		Registry.register(Registries.BLOCK, new Identifier("fountain", "mud"), mudFluidBlock);
+		Item mudBucketItem = new BucketItem(stillMudFluid, new Item.Settings().recipeRemainder(Items.BUCKET).maxCount(1));
+		Registry.register(Registries.ITEM, new Identifier("fountain", "mud_bucket"), mudBucketItem);
+		this.earthTabBlocksAndItems.add(mudBucketItem);
+
+		Item fancyFeatherItem = new Item(new Item.Settings());
+		Registry.register(Registries.ITEM, new Identifier("fountain", "fancy_feather"), fancyFeatherItem);
+		this.earthTabBlocksAndItems.add(fancyFeatherItem);
+
+		Item hornItem = new Item(new Item.Settings());
+		Registry.register(Registries.ITEM, new Identifier("fountain", "horn"), hornItem);
+		this.earthTabBlocksAndItems.add(hornItem);
 
 		// entities — chickens
 

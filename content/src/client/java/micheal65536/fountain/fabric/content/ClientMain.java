@@ -1,12 +1,17 @@
 package micheal65536.fountain.fabric.content;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
+import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.entity.EntityRenderer;
 import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.render.entity.SlimeEntityRenderer;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.mob.SlimeEntity;
+import net.minecraft.fluid.Fluid;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.NotNull;
@@ -29,6 +34,18 @@ public class ClientMain implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		EarthTextureResolver.registerReloadListener();
+
+		// Fluid & cutout block renderers
+		Fluid stillMud = Registries.FLUID.get(new Identifier("fountain", "mud"));
+		Fluid flowingMud = Registries.FLUID.get(new Identifier("fountain", "flowing_mud"));
+		FluidRenderHandlerRegistry.INSTANCE.register(stillMud, flowingMud, new SimpleFluidRenderHandler(
+				new Identifier("minecraft:block/water_still"),
+				new Identifier("minecraft:block/water_flow"),
+				0x4E331F
+		));
+		BlockRenderLayerMap.INSTANCE.putFluids(RenderLayer.getTranslucent(), stillMud, flowingMud);
+		BlockRenderLayerMap.INSTANCE.putBlock(Registries.BLOCK.get(new Identifier("fountain", "buttercup")), RenderLayer.getCutout());
+		BlockRenderLayerMap.INSTANCE.putBlock(Registries.BLOCK.get(new Identifier("fountain", "pink_daisy")), RenderLayer.getCutout());
 
 		CowVariant2EntityModel.register();
 		PigVariant2EntityModel.register();
