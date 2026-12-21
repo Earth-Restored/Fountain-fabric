@@ -17,6 +17,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import micheal65536.fountain.fabric.content.entities.FlowerCowEntity;
+import micheal65536.fountain.fabric.content.entities.FurnaceGolemEntity;
+import micheal65536.fountain.fabric.content.entities.MuddyPigEntity;
 import micheal65536.fountain.fabric.content.entities.WoolyCowEntity;
 
 // Purely client-side floating identification tag for Earth mobs when editing buildplates in Java.
@@ -52,6 +55,12 @@ public abstract class EntityRendererMixin<T extends Entity> {
 		MutableText label = text.copy().formatted(Formatting.AQUA);
 		if (entity instanceof WoolyCowEntity woolyCow && woolyCow.isSheared()) {
 			label.append(Text.literal(" (Sheared)").formatted(Formatting.GRAY));
+		} else if (entity instanceof FlowerCowEntity flowerCow && flowerCow.isSheared()) {
+			label.append(Text.literal(" (Sheared)").formatted(Formatting.GRAY));
+		} else if (entity instanceof MuddyPigEntity muddyPig) {
+			label.append(Text.literal(muddyPig.isDried() ? " (Dried)" : " (Muddy)").formatted(Formatting.GRAY));
+		} else if (entity instanceof FurnaceGolemEntity furnaceGolem && furnaceGolem.isAggravated()) {
+			label.append(Text.literal(" (Lit)").formatted(Formatting.GOLD));
 		}
 		return label;
 	}

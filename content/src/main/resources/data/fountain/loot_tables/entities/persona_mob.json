@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fountain:persona_mob_spawn_egg"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "fountain:entities/persona_mob"
+}

@@ -8,5 +8,7 @@
   "block.fountain.mud": "Mud",
   "item.fountain.mud_bucket": "Bucket of Mud",
   "item.fountain.fancy_feather": "Fancy Feather",
-  "item.fountain.horn": "Horn"
+  "item.fountain.horn": "Horn",
+  "entity.fountain.persona_mob": "Mob of Me",
+  "item.fountain.persona_mob_spawn_egg": "Mob of Me Spawn Egg"
 }
