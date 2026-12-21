@@ -49,11 +49,6 @@ public class MudFluidBlock extends FluidBlock {
 				world.syncWorldEvent(WorldEvents.LAVA_EXTINGUISHED, pos, 0);
 				return false;
 			}
-			if (world.getFluidState(neighborPos).isIn(FluidTags.WATER)) {
-				// Water destroys mud source block
-				world.setBlockState(pos, Blocks.WATER.getDefaultState());
-				return false;
-			}
 		}
 		return true;
 	}
