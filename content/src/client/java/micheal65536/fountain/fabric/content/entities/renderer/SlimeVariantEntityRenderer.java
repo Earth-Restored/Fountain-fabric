@@ -16,6 +16,6 @@ public class SlimeVariantEntityRenderer extends SlimeEntityRenderer {
 
 	@Override
 	public Identifier getTexture(SlimeEntity slimeEntity) {
-		return this.texture;
+		return EarthTextureResolver.resolve(this.texture, super.getTexture(slimeEntity));
 	}
 }

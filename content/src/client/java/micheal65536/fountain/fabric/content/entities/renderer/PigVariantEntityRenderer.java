@@ -18,6 +18,6 @@ public class PigVariantEntityRenderer extends PigEntityRenderer {
 
 	@Override
 	public Identifier getTexture(PigEntity pigEntity) {
-		return this.texture;
+		return EarthTextureResolver.resolve(this.texture, super.getTexture(pigEntity));
 	}
 }

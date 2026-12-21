@@ -9,10 +9,9 @@
     "SheepVariantDyeMixin",
     "SlimeEntityMixin"
   ],
-  /*"client": [
-    "SheepWoolFeatureRendererMixin",
-    "SheepWoolFeatureRendererMixin$FeatureRendererAccessor"
-  ],*/
+  "client": [
+    "EntityRendererMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

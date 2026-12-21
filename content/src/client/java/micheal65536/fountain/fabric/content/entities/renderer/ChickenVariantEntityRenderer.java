@@ -16,6 +16,6 @@ public class ChickenVariantEntityRenderer extends ChickenEntityRenderer {
 
 	@Override
 	public Identifier getTexture(ChickenEntity chickenEntity) {
-		return this.texture;
+		return EarthTextureResolver.resolve(this.texture, super.getTexture(chickenEntity));
 	}
 }

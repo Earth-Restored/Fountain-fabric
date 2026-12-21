@@ -113,7 +113,7 @@ public class WoolyCowEntity extends CowEntity implements Shearable {
 		this.setSheared(true);
 
 		Item woolItem = Registries.ITEM.get(Identifier.of("minecraft", this.woolColor.getName().toLowerCase(Locale.ROOT) + "_wool"));
-		int count = this.random.nextInt(3) + 1;
+		int count = this.random.nextInt(2) + 1;
 		for (int i = 0; i < count; i++) {
 			ItemEntity itemEntity = this.dropItem(woolItem, 1);
 			if (itemEntity != null) {

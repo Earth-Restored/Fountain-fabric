@@ -16,6 +16,6 @@ public class CowVariantEntityRenderer extends CowEntityRenderer {
 
 	@Override
 	public Identifier getTexture(CowEntity cowEntity) {
-		return this.texture;
+		return EarthTextureResolver.resolve(this.texture, super.getTexture(cowEntity));
 	}
 }

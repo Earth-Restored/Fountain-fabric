@@ -18,6 +18,7 @@ import micheal65536.fountain.fabric.content.entities.model.SheepVariantWoolEntit
 import micheal65536.fountain.fabric.content.entities.renderer.ChickenVariantEntityRenderer;
 import micheal65536.fountain.fabric.content.entities.renderer.CowVariant2EntityRenderer;
 import micheal65536.fountain.fabric.content.entities.renderer.CowVariantEntityRenderer;
+import micheal65536.fountain.fabric.content.entities.renderer.EarthTextureResolver;
 import micheal65536.fountain.fabric.content.entities.renderer.PigVariant2EntityRenderer;
 import micheal65536.fountain.fabric.content.entities.renderer.PigVariantEntityRenderer;
 import micheal65536.fountain.fabric.content.entities.renderer.RabbitVariantEntityRenderer;
@@ -27,6 +28,8 @@ import micheal65536.fountain.fabric.content.entities.renderer.SlimeVariantEntity
 public class ClientMain implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		EarthTextureResolver.registerReloadListener();
+
 		CowVariant2EntityModel.register();
 		PigVariant2EntityModel.register();
 		SheepVariantEntityModel.register();

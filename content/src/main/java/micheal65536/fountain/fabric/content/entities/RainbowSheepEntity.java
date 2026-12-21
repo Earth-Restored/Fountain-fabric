@@ -35,7 +35,7 @@ public class RainbowSheepEntity extends SheepVariantEntity {
 		this.setSheared(true);
 
 		Item rainbowWool = Registries.ITEM.get(new Identifier("fountain", "rainbow_wool"));
-		int count = this.random.nextInt(3) + 1;
+		int count = 3;
 		for (int i = 0; i < count; i++) {
 			ItemEntity itemEntity = this.dropItem(rainbowWool, 1);
 			if (itemEntity != null) {

@@ -1,19 +1,25 @@
 package micheal65536.fountain.fabric.content;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.DefaultAttributeRegistry;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
+import net.minecraft.item.ItemGroup;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.item.SpawnEggItem;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.text.Text;
 import net.minecraft.util.DyeColor;
 import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.NotNull;
@@ -31,92 +37,134 @@ import micheal65536.fountain.fabric.content.entities.TropicalSlimeEntity;
 import micheal65536.fountain.fabric.content.entities.WoolyCowEntity;
 import micheal65536.fountain.fabric.content.entities.mixins.EntityTypeAccessor;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main implements ModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger("fountain-content");
+
+	public static final RegistryKey<ItemGroup> EARTH_ITEM_GROUP_KEY = RegistryKey.of(RegistryKeys.ITEM_GROUP, new Identifier("fountain", "earth"));
+
+	private final List<Item> earthTabBlocksAndItems = new ArrayList<>();
+	private final List<Item> earthTabSpawnEggs = new ArrayList<>();
 
 	@Override
 	public void onInitialize() {
 		// blocks/items
 
-		Block rainbowCarpetBlock = new RainbowCarpetBlock(AbstractBlock.Settings.copy(Registries.BLOCK.get(new Identifier("white_carpet"))).mapColor(DyeColor.RED));
-		BlockItem rainbowCarpetBlockItem = new BlockItem(rainbowCarpetBlock, new Item.Settings());
-		Registry.register(Registries.BLOCK, new Identifier("fountain", "rainbow_carpet"), rainbowCarpetBlock);
-		Registry.register(Registries.ITEM, new Identifier("fountain", "rainbow_carpet"), rainbowCarpetBlockItem);
-		ItemGroupEvents.modifyEntriesEvent(ItemGroups.COLORED_BLOCKS).register(entries -> entries.add(rainbowCarpetBlockItem));
-
 		Block rainbowWoolBlock = new RainbowWoolBlock(AbstractBlock.Settings.copy(Registries.BLOCK.get(new Identifier("white_wool"))).mapColor(DyeColor.RED));
 		BlockItem rainbowWoolBlockItem = new BlockItem(rainbowWoolBlock, new Item.Settings());
 		Registry.register(Registries.BLOCK, new Identifier("fountain", "rainbow_wool"), rainbowWoolBlock);
 		Registry.register(Registries.ITEM, new Identifier("fountain", "rainbow_wool"), rainbowWoolBlockItem);
-		ItemGroupEvents.modifyEntriesEvent(ItemGroups.COLORED_BLOCKS).register(entries -> entries.add(rainbowWoolBlockItem));
+		this.earthTabBlocksAndItems.add(rainbowWoolBlockItem);
 
-		// entities
+		Block rainbowCarpetBlock = new RainbowCarpetBlock(AbstractBlock.Settings.copy(Registries.BLOCK.get(new Identifier("white_carpet"))).mapColor(DyeColor.RED));
+		BlockItem rainbowCarpetBlockItem = new BlockItem(rainbowCarpetBlock, new Item.Settings());
+		Registry.register(Registries.BLOCK, new Identifier("fountain", "rainbow_carpet"), rainbowCarpetBlock);
+		Registry.register(Registries.ITEM, new Identifier("fountain", "rainbow_carpet"), rainbowCarpetBlockItem);
+		this.earthTabBlocksAndItems.add(rainbowCarpetBlockItem);
 
-		this.registerEarthMobVariant("minecraft:chicken", "genoa:amber_chicken", ChickenVariantEntity::new);
-		this.registerEarthMobVariant("minecraft:chicken", "genoa:bronzed_chicken", ChickenVariantEntity::new);
+		// entities — chickens
+
+		this.registerEarthMobVariant("minecraft:chicken", "genoa:amber_chicken", ChickenVariantEntity::new, 0xD17B29, 0x8F4212);
+		this.registerEarthMobVariant("minecraft:chicken", "genoa:bronzed_chicken", ChickenVariantEntity::new, 0xA45C36, 0x4E2918);
 		// TODO: cluck_shroom
 		// TODO: fancy_chicken
-		this.registerEarthMobVariant("minecraft:chicken", "genoa:gold_crested_chicken", ChickenVariantEntity::new);
-		this.registerEarthMobVariant("minecraft:chicken", "genoa:midnight_chicken", ChickenVariantEntity::new);
-		this.registerEarthMobVariant("minecraft:chicken", "genoa:skewbald_chicken", ChickenVariantEntity::new);
-		this.registerEarthMobVariant("minecraft:chicken", "genoa:stormy_chicken", ChickenVariantEntity::new);
+		this.registerEarthMobVariant("minecraft:chicken", "genoa:gold_crested_chicken", ChickenVariantEntity::new, 0xE6D8B8, 0xF2C12E);
+		this.registerEarthMobVariant("minecraft:chicken", "genoa:midnight_chicken", ChickenVariantEntity::new, 0x1D1E2C, 0x4E547A);
+		this.registerEarthMobVariant("minecraft:chicken", "genoa:skewbald_chicken", ChickenVariantEntity::new, 0xEFECE6, 0x9B5C33);
+		this.registerEarthMobVariant("minecraft:chicken", "genoa:stormy_chicken", ChickenVariantEntity::new, 0x5A636E, 0xB8C2CC);
 
-		this.registerEarthMobVariant("minecraft:cow", "genoa:albino_cow");
-		this.registerEarthMobVariant("minecraft:cow", "genoa:ashen_cow");
-		this.registerEarthMobVariant("minecraft:cow", "genoa:cookie_cow");
-		this.registerEarthMobVariant("minecraft:cow", "genoa:cream_cow");
-		this.registerEarthMobVariant("minecraft:cow", "genoa:dairy_cow");
+		// entities — cows
+
+		this.registerEarthMobVariant("minecraft:cow", "genoa:albino_cow", 0xF5F2EB, 0xE6B8B8);
+		this.registerEarthMobVariant("minecraft:cow", "genoa:ashen_cow", 0x524F4E, 0x9A9694);
+		this.registerEarthMobVariant("minecraft:cow", "genoa:cookie_cow", 0xC89564, 0x4D2C16);
+		this.registerEarthMobVariant("minecraft:cow", "genoa:cream_cow", 0xE8D5B5, 0xC4A378);
+		this.registerEarthMobVariant("minecraft:cow", "genoa:dairy_cow", 0xF2F2F2, 0x222222);
 		// TODO: moo_bloom
 		// TODO: moolip
-		this.registerEarthMobVariant("minecraft:cow", "genoa:pinto_cow");
-		this.registerEarthMobVariant("minecraft:cow", "genoa:sunset_cow");
-		this.registerEarthMobVariant("minecraft:cow", "genoa:umbra_cow", (EntityType.EntityFactory<WoolyCowEntity>) (entityType, world) -> new WoolyCowEntity(entityType, world, DyeColor.BLACK));
-		this.registerEarthMobVariant("minecraft:cow", "genoa:wooly_cow", (EntityType.EntityFactory<WoolyCowEntity>) (entityType, world) -> new WoolyCowEntity(entityType, world, DyeColor.BROWN));
+		this.registerEarthMobVariant("minecraft:cow", "genoa:pinto_cow", 0xECE7DF, 0x8C4A27);
+		this.registerEarthMobVariant("minecraft:cow", "genoa:sunset_cow", 0xC95B2B, 0xF0A848);
+		this.registerEarthMobVariant("minecraft:cow", "genoa:umbra_cow", (EntityType.EntityFactory<WoolyCowEntity>) (entityType, world) -> new WoolyCowEntity(entityType, world, DyeColor.BLACK), 0x2E2238, 0x5E4A70);
+		this.registerEarthMobVariant("minecraft:cow", "genoa:wooly_cow", (EntityType.EntityFactory<WoolyCowEntity>) (entityType, world) -> new WoolyCowEntity(entityType, world, DyeColor.BROWN), 0x8C5835, 0x59341B);
 
 		// TODO: furnace_golem
-
 		// TODO: jolly_llama
 
-		this.registerEarthMobVariant("minecraft:pig", "genoa:mottled_pig");
+		// entities — pigs
+
+		this.registerEarthMobVariant("minecraft:pig", "genoa:mottled_pig", 0xE3A49C, 0x7A4B3A);
 		// TODO: mud_pig
-		this.registerEarthMobVariant("minecraft:pig", "genoa:pale_pig");
-		this.registerEarthMobVariant("minecraft:pig", "genoa:piebald_pig");
-		this.registerEarthMobVariant("minecraft:pig", "genoa:pink_footed_pig");
-		this.registerEarthMobVariant("minecraft:pig", "genoa:sooty_pig");
-		this.registerEarthMobVariant("minecraft:pig", "genoa:spotted_pig");
+		this.registerEarthMobVariant("minecraft:pig", "genoa:pale_pig", 0xF7E4E1, 0xD9B6B0);
+		this.registerEarthMobVariant("minecraft:pig", "genoa:piebald_pig", 0xEFA8A1, 0x2B2523);
+		this.registerEarthMobVariant("minecraft:pig", "genoa:pink_footed_pig", 0x453B38, 0xF29EA3);
+		this.registerEarthMobVariant("minecraft:pig", "genoa:sooty_pig", 0x6B5A56, 0x2E2624);
+		this.registerEarthMobVariant("minecraft:pig", "genoa:spotted_pig", 0xF0A5A2, 0xA85C3A);
 
-		this.registerEarthMobVariant("minecraft:rabbit", "genoa:bold_striped_rabbit");
-		this.registerEarthMobVariant("minecraft:rabbit", "genoa:freckled_rabbit");
-		this.registerEarthMobVariant("minecraft:rabbit", "genoa:harelequin_rabbit");
+		// entities — rabbits
+
+		this.registerEarthMobVariant("minecraft:rabbit", "genoa:bold_striped_rabbit", 0xE8E2D8, 0x2D2826);
+		this.registerEarthMobVariant("minecraft:rabbit", "genoa:freckled_rabbit", 0xEFE9DF, 0xA87C56);
+		this.registerEarthMobVariant("minecraft:rabbit", "genoa:harelequin_rabbit", 0xC77B3E, 0x332D2B);
 		// TODO: jumbo_rabbit
-		this.registerEarthMobVariant("minecraft:rabbit", "genoa:muddy_foot_rabbit");
-		this.registerEarthMobVariant("minecraft:rabbit", "genoa:vested_rabbit");
+		this.registerEarthMobVariant("minecraft:rabbit", "genoa:muddy_foot_rabbit", 0xD9C8B2, 0x593C28);
+		this.registerEarthMobVariant("minecraft:rabbit", "genoa:vested_rabbit", 0xF2EEE6, 0x4A3B32);
 
-		this.registerEarthMobVariant("minecraft:sheep", "genoa:flecked_sheep", SheepVariantEntity.createFactory(true, DyeColor.BROWN));
+		// entities — sheep
+
+		this.registerEarthMobVariant("minecraft:sheep", "genoa:flecked_sheep", SheepVariantEntity.createFactory(true, DyeColor.BROWN), 0xE6DFD3, 0x6E4B32);
 		// TODO: fuzzy_sheep
 		// TODO: horned_sheep
-		this.registerEarthMobVariant("minecraft:sheep", "genoa:inky_sheep", SheepVariantEntity.createFactory(true, DyeColor.BLACK));
-		this.registerEarthMobVariant("minecraft:sheep", "genoa:long_nosed_sheep", SheepVariantEntity.createFactory(true, DyeColor.BROWN));
-		this.registerEarthMobVariant("minecraft:sheep", "genoa:patched_sheep", SheepVariantEntity.createFactory(true, DyeColor.WHITE));
-		this.registerEarthMobVariant("minecraft:sheep", "genoa:rainbow_sheep", RainbowSheepEntity::new);
-		this.registerEarthMobVariant("minecraft:sheep", "genoa:rocky_sheep", SheepVariantEntity.createFactory(true, DyeColor.GRAY));
+		this.registerEarthMobVariant("minecraft:sheep", "genoa:inky_sheep", SheepVariantEntity.createFactory(true, DyeColor.BLACK), 0xD8D8D8, 0x1E1E24);
+		this.registerEarthMobVariant("minecraft:sheep", "genoa:long_nosed_sheep", SheepVariantEntity.createFactory(true, DyeColor.BROWN), 0xB89B7A, 0x5E432C);
+		this.registerEarthMobVariant("minecraft:sheep", "genoa:patched_sheep", SheepVariantEntity.createFactory(true, DyeColor.WHITE), 0xEDEBE6, 0x7A736A);
+		this.registerEarthMobVariant("minecraft:sheep", "genoa:rainbow_sheep", RainbowSheepEntity::new, 0xE84141, 0x3BA6E8);
+		this.registerEarthMobVariant("minecraft:sheep", "genoa:rocky_sheep", SheepVariantEntity.createFactory(true, DyeColor.GRAY), 0x7C8085, 0x45484D);
 
-		this.registerEarthMobVariant("minecraft:slime", "genoa:genoa_slime", (EntityType.EntityFactory<GenoaSlimeEntity>) (entityType, world) -> new GenoaSlimeEntity(entityType, world, 4));
-		this.registerEarthMobVariant("minecraft:slime", "genoa:genoa_slime_half", (EntityType.EntityFactory<GenoaSlimeEntity>) (entityType, world) -> new GenoaSlimeEntity(entityType, world, 2));
-		this.registerEarthMobVariant("minecraft:slime", "genoa:genoa_slime_quarter", (EntityType.EntityFactory<GenoaSlimeEntity>) (entityType, world) -> new GenoaSlimeEntity(entityType, world, 1));
-		this.registerEarthMobVariant("minecraft:slime", "genoa:tropical_slime", TropicalSlimeEntity::new);
+		// entities — slimes
+
+		this.registerEarthMobVariant("minecraft:slime", "genoa:genoa_slime", (EntityType.EntityFactory<GenoaSlimeEntity>) (entityType, world) -> new GenoaSlimeEntity(entityType, world, 4), 0x51A03E, 0x7EBF6E);
+		this.registerEarthMobVariant("minecraft:slime", "genoa:genoa_slime_half", (EntityType.EntityFactory<GenoaSlimeEntity>) (entityType, world) -> new GenoaSlimeEntity(entityType, world, 2), 0x51A03E, 0x99D48A);
+		this.registerEarthMobVariant("minecraft:slime", "genoa:genoa_slime_quarter", (EntityType.EntityFactory<GenoaSlimeEntity>) (entityType, world) -> new GenoaSlimeEntity(entityType, world, 1), 0x51A03E, 0xB6E6AA);
+		this.registerEarthMobVariant("minecraft:slime", "genoa:tropical_slime", TropicalSlimeEntity::new, 0x33A8C7, 0xF57E20, null, null, TropicalSlimeEntity.createTropicalSlimeAttributes());
 
 		// TODO: melon_golem
 
-		// TODO
+		// dedicated Minecraft Earth creative tab
+		Registry.register(Registries.ITEM_GROUP, EARTH_ITEM_GROUP_KEY, FabricItemGroup.builder()
+				.icon(() -> new ItemStack(rainbowWoolBlockItem))
+				.displayName(Text.translatable("itemGroup.fountain.earth"))
+				.entries((displayContext, entries) -> {
+					for (Item item : this.earthTabBlocksAndItems) {
+						entries.add(item);
+					}
+					for (Item egg : this.earthTabSpawnEggs) {
+						entries.add(egg);
+					}
+					entries.add(Items.GLOW_SQUID_SPAWN_EGG);
+				})
+				.build());
 	}
 
-	private <T extends MobEntity> void registerEarthMobVariant(@NotNull String baseType, @NotNull String variantType) {
-		this.registerEarthMobVariant(baseType, variantType, null);
+	private <T extends MobEntity> EntityType<T> registerEarthMobVariant(@NotNull String baseType, @NotNull String variantType, int primaryColor, int secondaryColor) {
+		return this.registerEarthMobVariant(baseType, variantType, null, primaryColor, secondaryColor, null, null, null);
+	}
+
+	private <T extends U, U extends MobEntity> EntityType<T> registerEarthMobVariant(@NotNull String baseType, @NotNull String variantType, @Nullable EntityType.EntityFactory<T> factory, int primaryColor, int secondaryColor) {
+		return this.registerEarthMobVariant(baseType, variantType, factory, primaryColor, secondaryColor, null, null, null);
 	}
 
 	@SuppressWarnings("unchecked")
-	private <T extends U, U extends MobEntity> void registerEarthMobVariant(@NotNull String baseType, @NotNull String variantType, @Nullable EntityType.EntityFactory<T> factory) {
+	private <T extends U, U extends MobEntity> EntityType<T> registerEarthMobVariant(
+			@NotNull String baseType,
+			@NotNull String variantType,
+			@Nullable EntityType.EntityFactory<T> factory,
+			int primaryColor,
+			int secondaryColor,
+			@Nullable Float customWidth,
+			@Nullable Float customHeight,
+			@Nullable DefaultAttributeContainer.Builder customAttributes) {
 		Identifier baseId = Identifier.tryParse(baseType);
 		Identifier variantId = Identifier.tryParse(variantType);
 
@@ -125,10 +173,15 @@ public class Main implements ModInitializer {
 		}
 
 		EntityType<U> entityType = (EntityType<U>) Registries.ENTITY_TYPE.get(baseId);
-
 		EntityType.EntityFactory<T> entityFactory = (factory != null) ? factory : ((EntityTypeAccessor<T>) entityType).getFactory();
 
-		EntityType.Builder<T> builder = EntityType.Builder.create(entityFactory, entityType.getSpawnGroup()).dimensions(entityType.getDimensions().width(), entityType.getDimensions().height()).maxTrackingRange(entityType.getMaxTrackDistance()).trackingTickInterval(entityType.getTrackTickInterval());
+		float width = customWidth != null ? customWidth : entityType.getDimensions().width();
+		float height = customHeight != null ? customHeight : entityType.getDimensions().height();
+
+		EntityType.Builder<T> builder = EntityType.Builder.create(entityFactory, entityType.getSpawnGroup())
+				.dimensions(width, height)
+				.maxTrackingRange(entityType.getMaxTrackDistance())
+				.trackingTickInterval(entityType.getTrackTickInterval());
 
 		if (entityType.isFireImmune())
 			builder.makeFireImmune();
@@ -145,17 +198,21 @@ public class Main implements ModInitializer {
 
 		Registry.register(Registries.ENTITY_TYPE, variantId, newEntityType);
 
-		if (DefaultAttributeRegistry.hasDefinitionFor(entityType)) {
+		if (customAttributes != null) {
+			FabricDefaultAttributeRegistry.register(newEntityType, customAttributes);
+		} else if (DefaultAttributeRegistry.hasDefinitionFor(entityType)) {
 			FabricDefaultAttributeRegistry.register(newEntityType, DefaultAttributeRegistry.get(entityType));
 		}
 
-		Identifier baseEggId = Identifier.tryParse(baseType + "_spawn_egg");
 		Identifier variantEggId = Identifier.tryParse(variantType + "_spawn_egg");
+		if (variantEggId == null) {
+			throw new IllegalArgumentException("Invalid spawn egg identifier: " + variantType + "_spawn_egg");
+		}
 
-		SpawnEggItem spawnEggItem = (SpawnEggItem) Registries.ITEM.get(baseEggId);
-		SpawnEggItem newSpawnEggItem = new SpawnEggItem(newEntityType, spawnEggItem.getColor(0), spawnEggItem.getColor(1), new Item.Settings());
+		SpawnEggItem newSpawnEggItem = new SpawnEggItem(newEntityType, primaryColor, secondaryColor, new Item.Settings());
 		Registry.register(Registries.ITEM, variantEggId, newSpawnEggItem);
+		this.earthTabSpawnEggs.add(newSpawnEggItem);
 
-		ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entries -> entries.add(newSpawnEggItem));
+		return newEntityType;
 	}
 }

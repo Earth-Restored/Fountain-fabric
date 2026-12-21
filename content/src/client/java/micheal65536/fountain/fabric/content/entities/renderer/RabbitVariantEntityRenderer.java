@@ -16,6 +16,6 @@ public class RabbitVariantEntityRenderer extends RabbitEntityRenderer {
 
 	@Override
 	public Identifier getTexture(RabbitEntity rabbitEntity) {
-		return this.texture;
+		return EarthTextureResolver.resolve(this.texture, super.getTexture(rabbitEntity));
 	}
 }
