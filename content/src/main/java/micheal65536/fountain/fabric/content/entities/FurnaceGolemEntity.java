@@ -37,6 +37,11 @@ public class FurnaceGolemEntity extends IronGolemEntity {
 	}
 
 	@Override
+	public boolean isFireImmune() {
+		return true;
+	}
+
+	@Override
 	public boolean hurtByWater() {
 		// Per Earth:Furnace Golem wiki: damaged by water
 		return true;

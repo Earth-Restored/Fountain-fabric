@@ -69,6 +69,18 @@ public abstract class MudFluid extends FlowableFluid {
 	}
 
 	@Override
+	protected void flow(WorldAccess world, BlockPos pos, BlockState state, Direction direction, FluidState fluidState) {
+		// Water always wins over mud; never flow mud into existing water or skim horizontally on top of water
+		if (world.getFluidState(pos).isIn(FluidTags.WATER)) {
+			return;
+		}
+		if (direction.getAxis().isHorizontal() && world.getFluidState(pos.down()).isIn(FluidTags.WATER)) {
+			return;
+		}
+		super.flow(world, pos, state, direction, fluidState);
+	}
+
+	@Override
 	public int getTickRate(WorldView world) {
 		// Slow flow speed, similar to lava
 		return 30;

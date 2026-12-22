@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "fountain:block/rainbow_wool_c",
+    "blanket": "fountain:block/rainbow_wool_c",
+    "wood": "minecraft:block/oak_planks"
+  },
+  "elements": [
+    {
+      "from": [0, 3, 0],
+      "to": [16, 9, 16],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 6], "texture": "#blanket" },
+        "east":  { "uv": [0, 0, 16, 6], "texture": "#blanket" },
+        "west":  { "uv": [0, 0, 16, 6], "texture": "#blanket" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#blanket" },
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#wood" }
+      }
+    },
+    {
+      "from": [0, 0, 0],
+      "to": [3, 3, 3],
+      "faces": {
+        "north": { "uv": [0, 0, 3, 3], "texture": "#wood" },
+        "east":  { "uv": [0, 0, 3, 3], "texture": "#wood" },
+        "south": { "uv": [0, 0, 3, 3], "texture": "#wood" },
+        "west":  { "uv": [0, 0, 3, 3], "texture": "#wood" },
+        "down":  { "uv": [0, 0, 3, 3], "texture": "#wood" }
+      }
+    },
+    {
+      "from": [13, 0, 0],
+      "to": [16, 3, 3],
+      "faces": {
+        "north": { "uv": [0, 0, 3, 3], "texture": "#wood" },
+        "east":  { "uv": [0, 0, 3, 3], "texture": "#wood" },
+        "south": { "uv": [0, 0, 3, 3], "texture": "#wood" },
+        "west":  { "uv": [0, 0, 3, 3], "texture": "#wood" },
+        "down":  { "uv": [0, 0, 3, 3], "texture": "#wood" }
+      }
+    }
+  ]
+}

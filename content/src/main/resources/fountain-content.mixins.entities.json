@@ -9,9 +9,6 @@
     "SheepVariantDyeMixin",
     "SlimeEntityMixin"
   ],
-  "client": [
-    "EntityRendererMixin"
-  ],
   "injectors": {
     "defaultRequire": 1
   }

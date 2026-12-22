@@ -17,7 +17,11 @@
     ]
   },
   "mixins": [
-    "fountain-content.mixins.entities.json"
+    "fountain-content.mixins.entities.json",
+    {
+      "config": "fountain-content.client.mixins.json",
+      "environment": "client"
+    }
   ],
   "depends": {
     "fabricloader": ">=0.15.0",

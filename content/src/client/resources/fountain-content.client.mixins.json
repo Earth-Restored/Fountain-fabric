@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "micheal65536.fountain.fabric.content.entities.mixins",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "EntityRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
