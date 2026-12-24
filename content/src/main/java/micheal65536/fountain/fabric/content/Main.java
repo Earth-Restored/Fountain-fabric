@@ -34,6 +34,7 @@ import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import micheal65536.fountain.fabric.content.blocks.AdventureChestBlock;
 import micheal65536.fountain.fabric.content.blocks.MudFluid;
 import micheal65536.fountain.fabric.content.blocks.MudFluidBlock;
 import micheal65536.fountain.fabric.content.blocks.RainbowBedBlock;
@@ -126,6 +127,22 @@ public class Main implements ModInitializer {
 		Item hornItem = new Item(new Item.Settings());
 		Registry.register(Registries.ITEM, new Identifier("fountain", "horn"), hornItem);
 		this.earthTabBlocksAndItems.add(hornItem);
+
+		// adventure chests
+		for (String chestName : new String[] {
+				"adventure_chest",
+				"adventure_chest_common",
+				"adventure_chest_uncommon",
+				"adventure_chest_rare",
+				"adventure_chest_epic",
+				"adventure_chest_legendary"
+		}) {
+			Block chestBlock = new AdventureChestBlock(AbstractBlock.Settings.copy(Blocks.CHEST).strength(3.0F, 3600000.0F).dropsNothing());
+			BlockItem chestItem = new BlockItem(chestBlock, new Item.Settings());
+			Registry.register(Registries.BLOCK, new Identifier("fountain", chestName), chestBlock);
+			Registry.register(Registries.ITEM, new Identifier("fountain", chestName), chestItem);
+			this.earthTabBlocksAndItems.add(chestItem);
+		}
 
 		// entities — chickens
 

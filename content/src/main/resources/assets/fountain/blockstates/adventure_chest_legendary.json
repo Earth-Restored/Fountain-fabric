@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "fountain:block/adventure_chest_legendary" },
+    "facing=east":  { "model": "fountain:block/adventure_chest_legendary", "y": 90 },
+    "facing=south": { "model": "fountain:block/adventure_chest_legendary", "y": 180 },
+    "facing=west":  { "model": "fountain:block/adventure_chest_legendary", "y": 270 }
+  }
+}

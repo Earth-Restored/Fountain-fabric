@@ -1,0 +1,8 @@
+{
+  "parent": "fountain:block/adventure_chest_base",
+  "textures": {
+    "particle": "minecraft:block/purple_terracotta",
+    "body": "minecraft:block/purple_terracotta",
+    "lock": "minecraft:block/gold_block"
+  }
+}
