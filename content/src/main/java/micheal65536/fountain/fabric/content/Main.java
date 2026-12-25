@@ -137,7 +137,7 @@ public class Main implements ModInitializer {
 				"adventure_chest_epic",
 				"adventure_chest_legendary"
 		}) {
-			Block chestBlock = new AdventureChestBlock(AbstractBlock.Settings.copy(Blocks.CHEST).strength(3.0F, 3600000.0F).dropsNothing());
+			Block chestBlock = new AdventureChestBlock(AbstractBlock.Settings.copy(Blocks.CHEST).strength(0.8F, 3600000.0F).dropsNothing());
 			BlockItem chestItem = new BlockItem(chestBlock, new Item.Settings());
 			Registry.register(Registries.BLOCK, new Identifier("fountain", chestName), chestBlock);
 			Registry.register(Registries.ITEM, new Identifier("fountain", chestName), chestItem);

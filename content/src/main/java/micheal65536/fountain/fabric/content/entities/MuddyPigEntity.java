@@ -42,7 +42,7 @@ public class MuddyPigEntity extends PigEntity {
 	@Override
 	protected void initGoals() {
 		super.initGoals();
-		this.goalSelector.add(3, new SeekMudGoal(this, 1.15, 10));
+		this.goalSelector.add(3, new SeekMudGoal(this, 1.15, 16));
 	}
 
 	public boolean isDried() {
@@ -95,7 +95,8 @@ public class MuddyPigEntity extends PigEntity {
 
 		// Rolling/wallowing in mud block when dried
 		Block mudBlock = Registries.BLOCK.get(new Identifier("fountain", "mud"));
-		boolean inMud = this.getWorld().getBlockState(this.getBlockPos()).isOf(mudBlock);
+		boolean inMud = this.getWorld().getBlockState(this.getBlockPos()).isOf(mudBlock)
+				|| this.getWorld().getBlockState(this.getBlockPos().down()).isOf(mudBlock);
 		if (this.isDried() && inMud) {
 			if (this.rollTicks == 0) {
 				this.setMudState(STATE_ROLLING);
@@ -126,14 +127,20 @@ public class MuddyPigEntity extends PigEntity {
 			this.pig = pig;
 		}
 
+		private boolean isInMud() {
+			Block mudBlock = Registries.BLOCK.get(new Identifier("fountain", "mud"));
+			return this.pig.getWorld().getBlockState(this.pig.getBlockPos()).isOf(mudBlock)
+					|| this.pig.getWorld().getBlockState(this.pig.getBlockPos().down()).isOf(mudBlock);
+		}
+
 		@Override
 		public boolean canStart() {
-			return this.pig.isDried() && this.pig.getMudState() != STATE_ROLLING && super.canStart();
+			return !this.isInMud() && this.pig.getMudState() != STATE_ROLLING && super.canStart();
 		}
 
 		@Override
 		public boolean shouldContinue() {
-			return this.pig.isDried() && this.pig.getMudState() != STATE_ROLLING && super.shouldContinue();
+			return !this.isInMud() && this.pig.getMudState() != STATE_ROLLING && super.shouldContinue();
 		}
 
 		@Override
@@ -151,11 +158,26 @@ public class MuddyPigEntity extends PigEntity {
 		}
 
 		@Override
+		public double getDesiredDistanceToTarget() {
+			return 2.0;
+		}
+
+		@Override
 		public void tick() {
 			super.tick();
-			if (this.hasReached()) {
-				this.pig.setMudState(STATE_HOP_INTO_MUD);
-				this.pig.getJumpControl().setActive();
+			double targetX = this.targetPos.getX() + 0.5;
+			double targetY = this.targetPos.getY();
+			double targetZ = this.targetPos.getZ() + 0.5;
+			double dx = targetX - this.pig.getX();
+			double dz = targetZ - this.pig.getZ();
+			double horizDistSq = dx * dx + dz * dz;
+			if (this.hasReached() || horizDistSq <= 4.0) {
+				this.pig.getMoveControl().moveTo(targetX, targetY, targetZ, this.speed);
+				if (horizDistSq > 0.25 && this.pig.isOnGround()) {
+					this.pig.setMudState(STATE_HOP_INTO_MUD);
+					double dist = Math.sqrt(horizDistSq);
+					this.pig.addVelocity((dx / dist) * 0.22, 0.36, (dz / dist) * 0.22);
+				}
 			}
 		}
 
