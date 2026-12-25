@@ -3,7 +3,7 @@ plugins {
     id 'maven-publish'
 }
 
-version = '0.5.3'
+version = '0.5.4'
 group = 'micheal65536.fountain.fabric'
 
 allprojects {

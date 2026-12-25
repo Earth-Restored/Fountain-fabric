@@ -4,7 +4,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "FluidBorderMixin",
-    "HeightmapAirMixin"
+    "HeightmapAirMixin",
+    "LivingEntitySightMixin"
   ],
   "injectors": {
     "defaultRequire": 1
