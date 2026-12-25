@@ -3,7 +3,7 @@ plugins {
     id 'maven-publish'
 }
 
-version = '0.5.2'
+version = '0.5.3'
 group = 'micheal65536.fountain.fabric'
 
 allprojects {
@@ -47,7 +47,7 @@ allprojects {
     dependencies {
         minecraft "com.mojang:minecraft:1.20.5"
         mappings "net.fabricmc:yarn:1.20.5+build.1:v2"
-        modImplementation "net.fabricmc:fabric-loader:0.15.10"
+        modImplementation "net.fabricmc:fabric-loader:0.20.1"
         modImplementation "net.fabricmc.fabric-api:fabric-api:0.97.8+1.20.5"
     }
 
